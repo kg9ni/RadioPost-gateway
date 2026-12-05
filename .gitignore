@@ -1,0 +1,3 @@
+# local notes / secrets if added later
+*.log
+.env
