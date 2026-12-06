@@ -86,10 +86,23 @@ already use locally when a non-Aether modem carries the session. Soft drafts for
 want the longer gore later — optional, same terms: take / reshape / set aside; no credit
 needed.
 
-### Offer
+### Offer / where the work lives (optional)
 
-Happy to share more detail, logs, or the small lease-fork notes if useful — same terms:
-optional, no credit needed.
+Nothing here was pushed into your upstream trees. This stays on KG9NI forks / station
+notes only. You owe nothing — look, ignore, or set aside as you like; no credit needed.
+
+If you ever want to browse or try a copy:
+
+- Aether radio-lease branch (session park for Gateway inbound beside scanning linbpq):
+  https://github.com/kg9ni/aether-hf/tree/ernie/radio-lease
+- RadioPost client branch (small lease-companion fix):
+  https://github.com/kg9ni/RadioPost/tree/ernie/aether-radio-lease
+- Station Gateway notes + this field note:
+  https://github.com/kg9ni/RadioPost-gateway
+- Local linbpq coexist experiments (extra context only):
+  https://github.com/kg9ni/linbpq-coexist
+
+Happy to share more detail or walk through any of it if useful — same terms.
 
 73  
 Ernie / KG9NI
