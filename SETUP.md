@@ -1,7 +1,9 @@
-# Setup checklist — KG9NI-1
+# Setup checklist — KG9NI-2
 
 Do these yourself in the Gateway window. Do **not** leave the gateway answering unattended
 until you have watched a quiet period. This does not restart linbpq.
+
+Station coexistence: [COEXISTENCE.md](COEXISTENCE.md). Target always-on model: [TARGET.md](TARGET.md).
 
 ## Before you start
 
@@ -16,7 +18,7 @@ until you have watched a quiet period. This does not restart linbpq.
 ## Step 1 — The gateway
 
 1. Click **Set up the gateway** if asked.
-2. **Callsign:** `KG9NI-1` (SSID; not plain `KG9NI`).
+2. **Callsign:** `KG9NI-2` (SSID; not plain `KG9NI`, and not `KG9NI-1` — that is the linbpq BBS).
 3. **Modem:** `ws://127.0.0.1:8915/v1` (**not** 8515).
 4. **More modems:** leave empty (Aether only this pass).
 5. **Country:** `US`.
@@ -34,7 +36,7 @@ Success: a gateway key appears under the form (`~/.radiopost-gateway/key.hex` al
 4. Leave **Scan these channels** clear for now (linbpq/flrig already scan).
 5. Click **Register with …** when the account is ready.
 
-Success: gateway shows registered; post office lists `KG9NI-1`.
+Success: gateway shows registered; post office lists `KG9NI-2`.
 
 ## Starting answering (when you choose)
 
@@ -48,3 +50,4 @@ Success: gateway shows registered; post office lists `KG9NI-1`.
 - Changing `bpq32.cfg`
 - Restarting aetherd or linbpq
 - Enabling gateway scan beside BPQ scan
+- Wiring Gateway through the client lease stack (`:8615`, interlock watcher) until we know it is needed

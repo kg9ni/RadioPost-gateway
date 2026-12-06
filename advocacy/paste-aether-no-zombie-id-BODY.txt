@@ -1,0 +1,111 @@
+Hi —
+
+KG9NI again. Thank you for Aether, and for the care already in ADR-0055 /
+ADR-0075 / ADR-0127 around §97.119.
+
+A short reminder of where I stand: I am working from a **fork** of your
+project for my own station. You owe me nothing — not a reply, not a design
+change, not a merge, and not credit. No attribution or credit is needed if
+any of this is useful. This is only a field note in case it helps. Take it,
+reshape it, or set it aside.
+
+Same spirit as the radio-lease note (issue #23).
+
+### Idea (optional)
+
+On a shared HF radio (linbpq + Aether + RadioPost), when the operator cancels
+a call, coexistence is smoother if that attempt fully releases the radio —
+no further keying or dial moves afterward for that attempt.
+
+Today, an unanswered or aborted call still schedules a later setup identifier
+(ADR-0055). That is a careful reading of Part 97. On this station it also
+means TX can resume after Cancel, sometimes on more than one dial, after the
+radio lease has already been released and linbpq’s scan is free again.
+
+If it ever fits your roadmap, one approach would be to identify **with the
+transmission that already went out** (each call / setup attempt, or an ID
+frame with it), so a short cancelled attempt does not need a deferred ID
+afterward. Only if you want that; the fork can carry local work either way.
+
+### Field notes (2026-12-06, lease build)
+
+I placed a few gateway calls, cancelled between bands, then aborted. After
+`radio.release`, status was Idle. Aether then keyed setup IDs and retuned for
+each dial those calls had used:
+
+```
+14:05:56  abort / radio.release → Idle
+14:06:15  tuned to 7.1010 MHz for identifier; identified KG9NI (data); PTT
+14:06:19  tuned to 14.1070 MHz for identifier; identified; PTT
+14:06:26  tuned to 3.5900 MHz for identifier; identified; PTT
+14:06:33  PTT released
+```
+
+So this was not one long key-down. It was call-try bursts, then after cancel a
+second wave of ID bursts across bands — while linbpq could change frequency
+again. With SignaLink VOX, those bursts still key the radio.
+
+ADR-0055 §6 (2026-12-05) already documents a related case here: setup IDs go
+on each dial the call used, so the identifier lands on the transmitting
+channel. That rule is careful and clear. On a multi-program station it is
+also the path that produces the post-cancel multi-band TX.
+
+### How I read the present design (please correct me if I miss something)
+
+1. **ADR-0055** — setup transmissions deliberately carry no identifier, so
+   Morse does not slow the first call/answer exchange.
+2. **ADR-0055 §2.4 / ADR-0075** — a contact that never becomes a session is
+   identified later, after an idle wait.
+3. **ADR-0127** — data-signal ID is available and shorter, and (as decided)
+   still at the end only.
+4. Call frames already name callsigns in Aether’s 6-bit packing, which is not
+   a §97.309 specified code, so they do not count as identification today
+   (`fcc-regulatory-controls.md`).
+
+From an operator’s seat on this shared radio: each cancelled call try can
+finish later, after other programs may already believe the radio is free.
+
+### Why I am writing at all
+
+Not to ask you to change course. Only to leave a clear record of what this
+station sees, in case a future design pass on identification and multi-program
+stations finds it helpful.
+
+I am not asking to weaken Part 97. I am describing a coexistence tension
+between deferred setup IDs and a radio that linbpq may already be moving again.
+
+### Directions that might work someday (names flexible)
+
+**(A)** Make each setup transmission that goes on the air also satisfy §97.119
+for that short communication — for example ASCII / documented data ID with
+the call (the same reading ADR-0127 already uses for the end-of-session
+frame), or an identification frame sent with that attempt. Then an unanswered
+or aborted call has already identified on that dial, and no deferred setup-ID
+queue is needed.
+
+**(B)** Smaller step: on operator `abort` (and perhaps a dropped control
+connection mid-call), clear owed setup identifiers for that attempt, or send
+one immediate ID on the **current** dial only, then clear the multi-dial
+queue. If any ID still runs, keep the lease / `PENDING` until it finishes.
+
+### What this is not asking for
+
+- Turning Morse (or required US identification) off.
+- Skipping §97.119 after a call.
+- Any obligation on your side.
+- Replacing the radio lease — that still helps *during* a live attempt when
+  someone chooses to use it.
+
+### What “smooth” looked like on this bench (for anyone who tries)
+
+1. Place a call, cancel before answer → after abort, no further Aether TX and
+   no dial hops for ID, even if linbpq scan is running.
+2. Same across two or three bands in a row: after the last abort, the radio
+   stays quiet (aside from TX that was already part of that attempt).
+3. A completed session can still identify at the end as today (Morse or data).
+
+If you ever want logs or a retest on this Linux / SignaLink / FLRig / linbpq
+station, I am glad to help. If not, that is perfectly fine.
+
+73  
+Ernie, KG9NI

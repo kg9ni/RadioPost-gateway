@@ -1,0 +1,1 @@
+Early radio.hold / PENDING for inbound to a claimed Gateway callsign (beside always-on linbpq scan)

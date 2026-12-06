@@ -1,0 +1,1 @@
+Field note: identify with setup TX so Cancel can release the radio cleanly

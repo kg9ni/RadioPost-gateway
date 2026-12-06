@@ -1,0 +1,21 @@
+How to file Aether / RadioPost advocacy notes from this folder
+==============================================================
+
+Tone: grateful note from a field station — the author owes us nothing.
+Do not restart linbpq when preparing or filing these.
+
+--- Early hold for Gateway inbound (always-on beside linbpq) ---
+
+1. Open https://github.com/KK4ODA/aether-hf/issues/new in your browser
+2. Open paste-gateway-early-hold-TITLE.txt → Select All → Copy → paste into Title
+3. Open paste-gateway-early-hold-BODY.txt → Select All → Copy → paste into body
+4. Click Submit new issue (only when you choose to)
+5. Optional: file a matching note on https://github.com/KK4ODA/RadioPost/issues/new
+   pointing at the Aether issue once filed
+
+Full draft with station paths: feature-request-gateway-early-hold.md
+Station target model: ../TARGET.md
+
+--- Older note still here ---
+
+paste-aether-no-zombie-id-*.txt — identification field note (separate ask)
