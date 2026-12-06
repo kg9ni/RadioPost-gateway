@@ -86,6 +86,15 @@ bash swap-in.sh    # brings lease modem back on 8900/8915
 ```
 
 **Honest limit:** session lease starts when the session/call is owned (Connected / outbound Connecting). Host arrival `PENDING` (scans=true) still covers much of the inbound frame; the new lease covers the **session** so the dial does not walk after CANCELPENDING of the arrival.
+
+### Proved on air (2026-12-06)
+
+| Check | Result |
+| --- | --- |
+| Idle Gateway Listening + linbpq scan (no listen-hold sidecar) | **PASS** — dial stepped |
+| Inbound to `KG9NI-2` parks dial for session | **Pending** — no caller; use Air unit test / later inbound |
+
+Bench without HF: `cargo test -p aetherd a_program_on_the_control_api_speaks_for_the_station_too` (asserts session lease hold/release on simulated inbound to a control claim).
 ## Not next
 
 - Re-applying BUSY→ConnectPending as the Gateway solution.

@@ -36,6 +36,10 @@ Do **not** run the coexist sidecar for this prove (or stop `watch_gateway_hold.p
 
 **Result 2026-12-06:** dial **kept stepping**. Idle Listening alone does not park scan.
 
+**Result 2026-12-06 ~17:01Z (gateway-early lease modem):** Listening as `KG9NI-2` on
+`8915` **without** `watch_gateway_hold.py`; dial **kept stepping** (e.g. 10.143 → 10.147).
+Stock linbpq unchanged. Inbound session-park still needs a caller or Air bench test (D / unit).
+
 ---
 
 ## C — Manual hold / release (mechanism; no caller)
