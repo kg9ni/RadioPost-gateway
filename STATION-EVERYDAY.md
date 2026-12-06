@@ -87,6 +87,13 @@ TNC for the contact only; **Aether** parks the dial / INTERLOCK.
 | **RadioPost Mercury Borrow** | `mercury://127.0.0.1:8300` | same |
 | **RadioPost Data2G Borrow** | `data2g://127.0.0.1:9200` | same |
 
+## AppImage updates
+
+Desktop → **RadioPost AppImage UPD8** (`~/update-radiopost-appimages.sh`) installs
+the newest GitHub release Gateway + Client AppImages into
+`~/RadioPost/station-kg9ni/apps/`. Everyday / Gateway start scripts pick the newest
+file. Does **not** restart linbpq. (Lease fork rebuild: **RadioPost Lease UPD8**.)
+
 ## Hard rules
 
 - Do not restart linbpq from these scripts.

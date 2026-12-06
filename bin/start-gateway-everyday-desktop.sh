@@ -6,11 +6,9 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 EVERYDAY="${ROOT}/bin/start-gateway-everyday.sh"
 STATION_BIN="${HOME}/RadioPost/station-kg9ni/bin"
-APP="${STATION_BIN}/../apps/RadioPost.Gateway_0.1.0-beta.51_amd64.AppImage"
-# Resolve AppImage the same way as start-radiopost-gateway.sh
-if [[ ! -x "$APP" ]]; then
-  APP="${HOME}/RadioPost/station-kg9ni/apps/RadioPost.Gateway_0.1.0-beta.51_amd64.AppImage"
-fi
+APPS_DIR="${HOME}/RadioPost/station-kg9ni/apps"
+# Newest Gateway AppImage (same rule as start-radiopost-gateway.sh / AppImage UPD8).
+APP="$(ls -1 "$APPS_DIR"/RadioPost.Gateway_*_amd64.AppImage 2>/dev/null | sort -V | tail -n1 || true)"
 
 echo "=============================================="
 echo "  RadioPost Gateway — EVERYDAY dual waiter"
