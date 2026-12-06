@@ -18,13 +18,27 @@ Do **not** run `watch_gateway_hold.py` for everyday use — that was the interim
 “park scan for whole Listening” stopgap. The lease modem handles park on real
 `KG9NI-2` traffic.
 
-## Start (safe — does not restart linbpq)
+## Desktop launchers (after reboot)
 
-1. Make sure linbpq is already up (visible terminal as usual).
+Cheat sheet on the Desktop: **`KG9NI Dual-Waiter Reboot Order.txt`**
+
+| Order | Desktop launcher |
+| --- | --- |
+| 1 | **flrig** |
+| 2 | **linbpq64** |
+| 3 | Your usual BPQ modems (Mercury, Data2G, …) |
+| 4 | **Aether HF Lease Start** (not “Modem Only”) |
+| 5 | **RadioPost Gateway Everyday** → then click **Start** in the window |
+| Optional | **RadioPost Lease Start** (client mailbox) |
+| Optional | **INTERLOCK Watcher Start** (also auto-started by Gateway Everyday) |
+
+## Start from a terminal (safe — does not restart linbpq)
+
+1. Make sure linbpq is already up.
 2. Run:
 
 ```bash
-/home/kg9ni/RadioPost-gateway/bin/start-gateway-everyday.sh
+/home/kg9ni/RadioPost-gateway/bin/start-gateway-everyday-desktop.sh
 ```
 
 3. In Gateway: callsign **KG9NI-2**, modem **`ws://127.0.0.1:8915/v1`**, Answer-on-open **off**, Gateway scan **off**.
