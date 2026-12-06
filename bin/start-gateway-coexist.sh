@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
-# INTERIM: Gateway answering-window hold beside linbpq.
+# INTERIM ONLY: Gateway answering-window hold beside linbpq.
 # Does NOT restart, stop, or reconnect linbpq.
 #
-# Target (not delivered here): always-on Listening + always-scanning linbpq;
-# hold only when KG9NI-2 traffic appears. See TARGET.md.
+# Everyday path (preferred after 2026-12-06 live PASS): start-gateway-everyday.sh
+# — lease Aether parks on real KG9NI-2 traffic; idle Listening leaves scan free.
+# See STATION-EVERYDAY.md and TARGET.md.
 #
 # This script's interim behavior: when Gateway is Started/Listening, the sidecar
 # takes radio.hold so scan parks for that whole window; Stop releases.
+
 #
 # Ensures (if missing):
 #   - lease-capable Aether on 8900/8915 (swap-in — linbpq stays up)

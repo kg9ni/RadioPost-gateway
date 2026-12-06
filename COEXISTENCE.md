@@ -108,13 +108,14 @@ So hold/release **is** required for Gateway “business at hand,” and the stat
 | | Behavior |
 | --- | --- |
 | **Target** ([TARGET.md](TARGET.md)) | Listening idle + linbpq scanning; hold only when inbound to `KG9NI-2` |
-| **Interim sidecar** | Hold for whole Gateway **Start→Stop** window (scan parks while answering) |
-| **Why interim** | Aether refuses `radio.hold` once Connecting/Connected — too late after “called” |
+| **Everyday (lease fork)** | `bin/start-gateway-everyday.sh` — **live PASS 2026-12-06**; see [STATION-EVERYDAY.md](STATION-EVERYDAY.md) |
+| **Interim sidecar** | Hold for whole Gateway **Start→Stop** window — stopgap only now |
+| **Why interim existed** | Stock-style hold after “called” was too late (Connecting/Connected) |
 
-`bin/watch_gateway_hold.py` (default mode `listening`) + `bin/start-gateway-coexist.sh` +
-INTERLOCK watcher implement the **interim** only. Upstream early-hold ask:
-[advocacy/feature-request-gateway-early-hold.md](advocacy/feature-request-gateway-early-hold.md).
-See [PROVE.md](PROVE.md) §E.
+Prefer **everyday** + lease `aetherd-lease-test`. Keep `bin/start-gateway-coexist.sh` /
+`watch_gateway_hold.py` only if you intentionally want whole-Listening park.
+Upstream soft note: [advocacy/feature-request-gateway-early-hold.md](advocacy/feature-request-gateway-early-hold.md).
+
 
 ### May be needed for Gateway (confirmed or still open)
 

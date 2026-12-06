@@ -4,7 +4,7 @@ Local project for **setting up and running RadioPost Gateway** on this OptiPlex.
 Not for changing RadioPost / Aether / linbpq source. Do not restart linbpq or live modems
 from this project unless Ernie asks.
 
-## Target model (where we are headed)
+## Target model (met locally on lease Aether)
 
 **Always-on Gateway beside always-scanning linbpq** — see [TARGET.md](TARGET.md):
 
@@ -13,12 +13,15 @@ from this project unless Ernie asks.
 3. A call to `KG9NI-2` is Gateway’s (“oh, that’s me”).
 4. **Then** hold → session → release → linbpq continues.
 
-We are **not** fully there yet. Aether refuses `radio.hold` once Connecting/Connected, so
-session-only hold is usually too late for inbound. Today’s sidecar **interim** parks the
-scan for the whole Gateway **Start→Stop** window — useful when watching, not the end state.
+**Live PASS 2026-12-06** (KK4ODA → `KG9NI-2`): idle Listening + scan; inbound parked;
+session (incl. attachment) OK; scan resumed — on `aetherd-lease-test`, **without** the
+interim listen-hold sidecar. Everyday how-to: [STATION-EVERYDAY.md](STATION-EVERYDAY.md).
 
-**How we move forward:** [GATEWAY-ALWAYS-ON.md](GATEWAY-ALWAYS-ON.md) (local early
-PENDING on the lease Aether fork; linbpq BUSY lock withdrawn).
+Stock upstream aetherd may still need the same session-lease shape; we keep the fork.
+Old interim: `bin/start-gateway-coexist.sh` + `watch_gateway_hold.py` (whole Listening hold).
+
+Details: [GATEWAY-ALWAYS-ON.md](GATEWAY-ALWAYS-ON.md), [PROVE.md](PROVE.md) §D.
+
 
 ## Informed by the client coexistence work
 
@@ -76,29 +79,35 @@ On this box it is already present as an AppImage and a launcher (see below).
    watcher are proven. Gateway interim = hold for answering window; target = hold only when
    `KG9NI-2` traffic appears — see [TARGET.md](TARGET.md) and advocacy early-hold draft.
 
-## Move forward (proves + interim)
+## Everyday start (preferred)
 
-Follow [PROVE.md](PROVE.md). You are **not** stuck without a caller for A–C and E:
+Does **not** restart linbpq. Brings lease Aether + INTERLOCK if needed, opens Gateway,
+**no** interim listen-hold sidecar:
 
-| Step | What | Script / action |
-| --- | --- | --- |
-| A | Read-only stack check | `bin/check-gateway-stack.sh` |
-| B | Idle **Listening** while linbpq scans (no sidecar hold) | Gateway **Start** while watching, then **Stop** |
-| C | Hold → release (manual “business at hand”) | `bin/prove-hold-release.sh` |
-| E | **Interim:** hold for whole answering window | `bin/start-gateway-coexist.sh` + sidecar |
-| D | Real inbound to `KG9NI-2` | Arranged tester — checklist in PROVE.md §D |
+```bash
+/home/kg9ni/RadioPost-gateway/bin/start-gateway-everyday.sh
+```
 
-**linbpq protection:** launchers and sidecars never restart the node. Interim hold parks
-the dial for Gateway **Start→Stop** only when that coexist path is used — not the target
-always-on dual-waiter model.
-
-## Start the window (safe)
-
-Does **not** restart linbpq or Aether:
+Window only (stack already up):
 
 ```bash
 /home/kg9ni/RadioPost/station-kg9ni/bin/start-radiopost-gateway.sh
 ```
+
+## Proves (reference)
+
+Follow [PROVE.md](PROVE.md). §D live inbound **PASS** 2026-12-06.
+
+| Step | What | Script / action |
+| --- | --- | --- |
+| Everyday | Dual waiter | `bin/start-gateway-everyday.sh` |
+| A | Read-only stack check | `bin/check-gateway-stack.sh` |
+| B | Idle Listening while linbpq scans | Gateway **Start** (no sidecar) |
+| C | Manual hold → release | `bin/prove-hold-release.sh` |
+| D | Real inbound to `KG9NI-2` | **PASS** — see PROVE.md §D |
+| E | **Interim** whole-Listening hold | `bin/start-gateway-coexist.sh` (stopgap only) |
+
+**linbpq protection:** launchers never restart the node.
 
 Or menu / `radiopost-gateway` if that launcher points at the same script.
 
