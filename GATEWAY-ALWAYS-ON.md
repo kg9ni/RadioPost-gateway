@@ -92,9 +92,16 @@ bash swap-in.sh    # brings lease modem back on 8900/8915
 | Check | Result |
 | --- | --- |
 | Idle Gateway Listening + linbpq scan (no listen-hold sidecar) | **PASS** — dial stepped |
-| Inbound to `KG9NI-2` parks dial for session | **Pending** — no caller; use Air unit test / later inbound |
+| Inbound to `KG9NI-2` parks dial for session | **PASS** — KK4ODA; scan parked, session OK, scan resumed |
+| Non-scanning inbound + file attachment | **PASS** |
+| First hearability tip | If scan is mid-hop, a manual `SCANSTOP` can help catch the first call; with scanning on, the lease path still parked correctly on the live try |
 
-Bench without HF: `cargo test -p aetherd a_program_on_the_control_api_speaks_for_the_station_too` (asserts session lease hold/release on simulated inbound to a control claim).
+Bench without HF (still useful): `cargo test -p aetherd a_program_on_the_control_api_speaks_for_the_station_too`.
+
+**Everyday path now:** lease `aetherd-lease-test` + Gateway on `8915` as `KG9NI-2` + stock
+linbpq. Prefer **not** running the interim `watch_gateway_hold.py` listen-hold sidecar —
+that was the stopgap before session lease / early park worked on air.
+
 ## Not next
 
 - Re-applying BUSY→ConnectPending as the Gateway solution.

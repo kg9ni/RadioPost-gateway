@@ -47,7 +47,10 @@ Station facts that apply to Gateway setup today:
 | More modems | Empty for pass 1 (Aether only) |
 
 Mercury / Data2G are **take-turns** on this station (one program owns the TNC). They steal
-linbpq’s command port until stopped. Not planned for Gateway pass 1.
+linbpq’s command port until stopped. Not planned for Gateway pass 1. Client-side optional
+**Aether lease companion** (`RADIOPOST_LEASE_AETHER=ws://127.0.0.1:8915`) parks scan/dial
+while Modem is Mercury/Data2G — it does not share those TNCs. Station docs:
+`station-kg9ni/MODEM-PROFILES.md`, `station-kg9ni/LEASE-COMPANION-PROVE.md`.
 
 ---
 
@@ -160,7 +163,8 @@ Operator checklist: [SETUP.md](SETUP.md). Target: [TARGET.md](TARGET.md). Proves
 | `station-kg9ni/COEXISTENCE.md` | Two-door ports, INTERLOCK gap, ops rule |
 | `station-kg9ni/CLIENT-SETUP.md` | Client modem 8915 + sanity checks |
 | `station-kg9ni/GATEWAY-SETUP.md` | Gateway checklist (callsign `KG9NI-2`) |
-| `station-kg9ni/MODEM-PROFILES.md` | Aether vs take-turns Mercury/Data2G |
+| `station-kg9ni/MODEM-PROFILES.md` | Aether vs take-turns Mercury/Data2G + lease companion |
+| `station-kg9ni/LEASE-COMPANION-PROVE.md` | Later prove: companion parks dial on Mercury/Data2G trials |
 | `station-kg9ni/ADVOCACY-SECOND-PORT.md` | Second-door ask for other modems |
 | `RadioPost-learn/lessons/03-modem-aether.md` | 8915 vs 8900 teaching |
 | `RadioPost-learn/lessons/05-gateway-basics.md` | Short gateway values |

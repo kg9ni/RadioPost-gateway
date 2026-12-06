@@ -1,6 +1,9 @@
 # Target model — always-on Gateway beside always-scanning linbpq
 
-This is the concept we are building toward. It is **not** fully delivered yet.
+This is the concept we built toward. On this station’s **lease Aether fork**
+(`aetherd-lease-test`), live inbound proves on **2026-12-06** show it working
+(Listening + linbpq scan; park for `KG9NI-2`; release; scan resumes). Stock
+upstream aetherd may still need the same early-hold behavior — local first.
 
 ## The four steps (Ernie’s station)
 
@@ -36,17 +39,19 @@ sequenceDiagram
 | Manual `radio.hold` / `radio.release` | Proved 2026-12-06 |
 | Never auto-restart linbpq from this project | Hard rule |
 
-## The gap (blocker) — unlocks (updated 2026-12-06)
+## The gap — unlocks (updated 2026-12-06 evening)
 
 Aether refuses `radio.hold` once the modem is **Connecting** / **Connected**.  
 Holding only after Gateway logs “someone called” is usually **too late** for inbound.
 
-**Unlock A — Aether early PENDING/hold (the real fix):** early hold (or host
-`PENDING`) for inbound to a **claimed** Gateway callsign before Connecting —
-see [advocacy/feature-request-gateway-early-hold.md](advocacy/feature-request-gateway-early-hold.md)
-and the station plan in [GATEWAY-ALWAYS-ON.md](GATEWAY-ALWAYS-ON.md).  
-**Local first:** extend `ernie/radio-lease` / `aetherd-lease-test` so the station
-can prove this without waiting on upstream.
+**Unlock A — local lease fork:** session lease / early park for control-API claims
+landed in `ernie/radio-lease` → `aetherd-lease-test`. **Live PASS** with KK4ODA →
+`KG9NI-2` (scan on): park → session → resume. Details:
+[GATEWAY-ALWAYS-ON.md](GATEWAY-ALWAYS-ON.md), [PROVE.md](PROVE.md) §D.
+
+**Upstream (optional, soft):** same early-hold on stock aetherd —
+[advocacy/feature-request-gateway-early-hold.md](advocacy/feature-request-gateway-early-hold.md).
+They owe nothing; we keep the fork for KG9NI.
 
 **Unlock B — local linbpq (limited):** `/home/kg9ni/linbpq-coexist/`
 

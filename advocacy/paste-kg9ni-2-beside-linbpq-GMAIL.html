@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Field note from KG9NI — Gateway beside linbpq</title>
+</head>
+<body style="margin:0;padding:0;background:#f7f5f1;">
+<!-- Gmail paste tip: open this file in a browser, Ctrl+A, Ctrl+C, then paste into Gmail rich compose. -->
+<div style="max-width:640px;margin:24px auto;padding:28px 32px;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.55;color:#2c2a26;background:#ffffff;border:1px solid #e4dfd6;">
+
+<h2 style="margin:0 0 18px 0;font-size:22px;font-weight:normal;color:#1a1814;border-bottom:1px solid #ddd6c8;padding-bottom:12px;">
+Field note from KG9NI — Gateway beside linbpq
+</h2>
+
+<p style="margin:0 0 14px 0;">
+Hi Facundo — KG9NI here. Thanks again for being the on-air test contact today — you called <strong>KG9NI-2</strong>, and that was the prove.
+</p>
+
+<p style="margin:0 0 22px 0;">
+Quick field note from this OptiPlex station, in case any of it is useful. We work from a local fork / patch for our own shack. You owe us nothing — not a reply, not a design change, not a merge. No attribution or credit needed for anything below; take, reshape, or set aside as you like.
+</p>
+
+<h3 style="margin:0 0 10px 0;font-size:17px;font-weight:bold;color:#1a1814;">
+What we wanted
+</h3>
+
+<p style="margin:0 0 8px 0;">On one radio and one box:</p>
+
+<ol style="margin:0 0 14px 0;padding-left:22px;">
+<li style="margin-bottom:6px;"><strong>linbpq</strong> stays up and keeps HF scanning / BBS work (KG9NI-1 on <strong>Aether</strong>’s host door).</li>
+<li style="margin-bottom:6px;">RadioPost Gateway stays Listening as <strong>KG9NI-2</strong> (control door).</li>
+<li style="margin-bottom:6px;">A call to <strong>KG9NI-2</strong> is answered by Gateway (“oh, that’s me”).</li>
+<li style="margin-bottom:6px;">The dial parks for that session, then releases so linbpq’s scan continues.</li>
+<li style="margin-bottom:6px;">No restarting linbpq to “take turns.”</li>
+</ol>
+
+<p style="margin:0 0 22px 0;">
+<strong>Aether</strong>’s two doors already make (1)–(3) possible. The sticky part was dial ownership: idle Listening must not freeze the scan, but inbound to the Gateway claim must park in time. Holding only after Gateway logs “someone called” was usually too late here — radio.hold is refused once Connecting/Connected.
+</p>
+
+<h3 style="margin:0 0 10px 0;font-size:17px;font-weight:bold;color:#1a1814;">
+What we did locally
+</h3>
+
+<ul style="margin:0 0 14px 0;padding-left:22px;">
+<li style="margin-bottom:6px;">Gateway registered as <strong>KG9NI-2</strong> (BBS keeps KG9NI-1).</li>
+<li style="margin-bottom:6px;">Everyday modem for Gateway: <strong>Aether</strong> control ws://127.0.0.1:8915/v1; <strong>linbpq</strong> keeps host :8900.</li>
+<li style="margin-bottom:6px;">Extended our existing radio-lease <strong>Aether</strong> build so that when an inbound is for a callsign claimed on the control API (Gateway), the modem takes a session lease (host PENDING / park) early enough for the call, then releases when the session ends.</li>
+<li style="margin-bottom:6px;">Idle Listening with a claim but no call still leaves the dial free to step.</li>
+</ul>
+
+<p style="margin:0 0 22px 0;">
+We are not asking you to ship that tomorrow. It is how this station runs today. If any of the shape ever fits upstream <strong>Aether</strong> or Gateway, wonderful; if not, the fork stays our problem.
+</p>
+
+<h3 style="margin:0 0 10px 0;font-size:17px;font-weight:bold;color:#1a1814;">
+What we proved on air (2026-12-06 — your calls into KG9NI-2)
+</h3>
+
+<div style="margin:0 0 14px 0;padding:12px 16px;border-left:3px solid #8a7f6a;background:#faf8f4;">
+<ul style="margin:0;padding-left:18px;list-style:disc;">
+<li style="margin-bottom:8px;"><strong>Gateway Listening as KG9NI-2 while linbpq scans:</strong> Dial kept stepping</li>
+<li style="margin-bottom:8px;"><strong>Your inbound with our scanning on:</strong> Scan parked → session → scan resumed</li>
+<li style="margin-bottom:0;"><strong>Your non-scanning inbound + file attachment:</strong> Completed fine</li>
+</ul>
+</div>
+
+<p style="margin:0 0 22px 0;">
+So on this box the utility is concrete: unattended dual waiter — BBS scan and RadioPost Gateway both ready on <strong>Aether</strong>, without kicking <strong>linbpq</strong> offline.
+</p>
+
+<h3 style="margin:0 0 10px 0;font-size:17px;font-weight:bold;color:#1a1814;">
+Other modems (same hope, not there yet)
+</h3>
+
+<p style="margin:0 0 14px 0;">
+<strong>Aether</strong> is the pattern that already works here for dual-waiter: two doors (host + control) plus dial lease, so <strong>linbpq</strong> and Gateway can both listen and answer in <strong>Aether</strong>’s language without kicking BPQ offline.
+</p>
+
+<p style="margin:0 0 14px 0;">
+Mercury, Data2G, and other VARA-style host ports on this station today are usually one client at a time. <strong>linbpq</strong> holds the command port; if RadioPost attaches, it steals that port — take-turns, not side-by-side. That is the honest current reality. We are not claiming those modems already coexist like <strong>Aether</strong>.
+</p>
+
+<p style="margin:0 0 14px 0;">
+Long-term hope, if it ever fits those projects (or a thin station helper): a second door, or clear busy/PENDING-style TX ownership in the same shape as <strong>Aether</strong>. Then RadioPost could keep a small adapter per modem and listen alongside <strong>linbpq</strong> — each answering traffic in that modem’s own protocol / “language” — without stopping BPQ. Until then, take-turns or a local “rent never own” desk-clerk path is the only peaceful option here. We are not asking anyone to redesign overnight.
+</p>
+
+<p style="margin:0 0 22px 0;">
+RadioPost’s role in that picture stays small: adapters, plus the lease companion we already use locally when a non-Aether modem carries the session. Soft drafts for “second door” notes already live in our RadioPost-learn advocacy folder if you ever want the longer gore later — optional, same terms: take / reshape / set aside; no credit needed.
+</p>
+
+<h3 style="margin:0 0 10px 0;font-size:17px;font-weight:bold;color:#1a1814;">
+Offer
+</h3>
+
+<p style="margin:0 0 22px 0;">
+Happy to share more detail, logs, or the small lease-fork notes if useful — same terms: optional, no credit needed.
+</p>
+
+<p style="margin:0 0 4px 0;">73</p>
+<p style="margin:0;">Ernie / KG9NI</p>
+
+</div>
+</body>
+</html>

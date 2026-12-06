@@ -68,6 +68,22 @@ Use when a tester (or second radio) can call **`KG9NI-2`** on a registered chann
 
 **Record:** Did the dial keep stepping mid-session? Did the session complete?
 
+### D — Live results 2026-12-06 (KK4ODA → KG9NI-2, lease Aether)
+
+Stack: `aetherd-lease-test` (gateway-early session lease), Gateway Listening as
+`KG9NI-2` on `8915`, stock linbpq scanning, **no** `watch_gateway_hold.py` listen-hold
+sidecar for the scanning try.
+
+| Try | Setup | Result |
+| --- | --- | --- |
+| 1 | Scan manually stopped so the channel was heard | **PASS** — session with KK4ODA completed |
+| 2 | Scanning **on** | **PASS** — scan parked for the call, session completed, scan resumed |
+| 3 | Non-scanning inbound + **file attachment** | **PASS** — transfer fine |
+
+Peer in Gateway log: `KK4ODA called` / session over. BPQ Port 5 showed modem Busy / In Use
+(expected while Gateway held the radio); KK4ODA was **not** a BPQ user — path was Gateway,
+not a linbpq BBS QSO.
+
 ### D2 — Interim prove (answering-window hold)
 
 1. Stop Gateway answering.
@@ -104,11 +120,15 @@ Experimental: `GATEWAY_HOLD_MODE=session` (often refused mid-call).
 
 ---
 
-## F — Not the end state yet
+## F — Where we are after D (2026-12-06)
 
-- True always-on dual-waiter (Listening + scanning together, hold only on `KG9NI-2` traffic)
-  — needs upstream early-hold: [advocacy/feature-request-gateway-early-hold.md](advocacy/feature-request-gateway-early-hold.md)
-- Leaving Gateway answering unattended for long periods
-- Gateway “Scan these channels” beside BPQ scan
-- Mercury/Data2G More modems (take-turns)
+**Local target met** on the lease Aether fork: Listening + linbpq scanning; hold/park only
+for `KG9NI-2` traffic; release and scan resume. See [GATEWAY-ALWAYS-ON.md](GATEWAY-ALWAYS-ON.md).
+
+Still optional / later (do not block celebration):
+
+- Long unattended soak (hours of Listening + scan)
+- Upstream early-hold so stock aetherd matches the fork (advocacy paste stays soft)
+- Gateway “Scan these channels” beside BPQ scan (usually leave off here)
+- Mercury/Data2G More modems (take-turns / rent desk-clerk ideas parked)
 - Changing `bpq32.cfg` or restarting live modems
