@@ -1,3 +1,7 @@
 # local notes / secrets if added later
 *.log
 .env
+__pycache__/
+*.pyc
+.cursor/
+logs/
