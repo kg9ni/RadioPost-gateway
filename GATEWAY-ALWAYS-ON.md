@@ -52,27 +52,40 @@ No radio traffic required for the coding work. When ready to prove:
 
 Until the fork emits early PENDING, step 5 will still fail the same way as before.
 
-## Code hooks (lease Aether fork)
+## Code hooks (lease Aether fork) — landed in tree
 
 Tree: `/home/kg9ni/src/aether-hf` branch `ernie/radio-lease`  
-Binary we run: `/home/kg9ni/AetherBench/radio-lease/aetherd-lease-test`
+Live binary today: `/home/kg9ni/AetherBench/radio-lease/aetherd-lease-test`  
+**New build (not swapped yet):** `…/aetherd-lease-test.gateway-early`
 
-| Area | File | Why it matters |
-| --- | --- | --- |
-| Hold → host PENDING | `core/aetherd/src/station/radio_hold.rs` | Already maps `radio.hold` / release to PENDING news; refuses hold in Connecting |
-| Who answers | `core/aetherd/src/station/claims.rs` (`answers_for`, `holder`) | Gateway’s `KG9NI-2` is a **control** claim while Listening |
-| Host PENDING plumbing | `core/aetherd/src/host/server.rs`, `main.rs` (lease news) | Where PENDING lines reach linbpq on `:8900` |
+| Area | Change |
+| --- | --- |
+| `radio_hold.rs` | `radio_hold_for_session` — control owner may hold while Connecting/Connected; `auto_session` clears on session end |
+| `claims.rs` `note_owner` | Inbound for a control claim → session lease (host PENDING) |
+| `claims.rs` `connect_for` | Control outbound → session lease |
+| `station.rs` `session_ended` | `radio_release_auto_session` so Idle Listening does not keep the dial parked |
 
-Implementation sketch (station fork only):
+Unit tests in `radio_hold` passed (4/4).
 
-1. When an inbound call is accepted for a callsign whose `holder` is a **control**
-   connection (not the linbpq host), call the same path as `radio_hold` (or push
-   lease PENDING news) **before** the engine commits to Connecting in a way that
-   refuses a later hold — or allow hold refresh for that claim’s own session.
-2. On session end / claim drop: same as `radio_release` → CANCELPENDING.
-3. Tests: Idle + control claim + no call → **no** PENDING; inbound for claim →
-   PENDING before dial would step; release → CANCELPENDING.
+### Quiet-window swap (needs Ernie OK — restarts Aether lease modem only, not linbpq)
 
+```bash
+# 1. Confirm linbpq stays up (do not stop it)
+pgrep -a -f 'linbpq64'
+
+# 2. Install staged binary over the live lease name, then restart lease Aether only
+cd /home/kg9ni/AetherBench/radio-lease
+cp -a aetherd-lease-test aetherd-lease-test.bak-$(date -u +%Y%m%dT%H%M%SZ)
+install -m 0755 aetherd-lease-test.gateway-early aetherd-lease-test
+bash swap-out.sh   # or stop lease modem only
+bash swap-in.sh    # brings lease modem back on 8900/8915
+
+# 3. Gateway Listening as KG9NI-2 on ws://127.0.0.1:8915/v1
+#    Do NOT run watch_gateway_hold.py listen-hold for this prove.
+# 4. Idle: dial should still step. Inbound to KG9NI-2: dial should park for the session.
+```
+
+**Honest limit:** session lease starts when the session/call is owned (Connected / outbound Connecting). Host arrival `PENDING` (scans=true) still covers much of the inbound frame; the new lease covers the **session** so the dial does not walk after CANCELPENDING of the arrival.
 ## Not next
 
 - Re-applying BUSY→ConnectPending as the Gateway solution.
