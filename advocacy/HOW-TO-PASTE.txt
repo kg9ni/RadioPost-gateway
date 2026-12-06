@@ -16,6 +16,19 @@ Do not restart linbpq when preparing or filing these.
 Full draft with station paths: feature-request-gateway-early-hold.md
 Station target model: ../TARGET.md
 
+--- Listening times per channel (Gateway registration) ---
+
+Do not file unless Ernie says to.
+
+1. Open https://github.com/KK4ODA/RadioPost/issues/new in your browser
+   (or Discord / email — same paste text works)
+2. Open paste-per-channel-listens-TITLE.txt → Select All → Copy → paste into Title
+3. Open paste-per-channel-listens-BODY.txt → Select All → Copy → paste into body
+4. Click Submit new issue (only when you choose to)
+
+Full draft: field-note-per-channel-listens.md
+
 --- Older note still here ---
 
 paste-aether-no-zombie-id-*.txt — identification field note (separate ask)
+paste-kg9ni-2-beside-linbpq-*.txt — always-on Gateway beside linbpq (separate ask)

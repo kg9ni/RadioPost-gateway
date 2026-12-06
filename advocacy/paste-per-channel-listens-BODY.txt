@@ -1,0 +1,12 @@
+Thanks for RadioPost Gateway and the registration path — we run a fork / local station setup at KG9NI and you owe nothing on this note. No attribution or credit needed if any of it is useful; reshape or set aside freely.
+
+Field note only: today Listening times, UTC (listens) is one set of windows for the whole record, and programs treat those windows as applying on all listed channels (RP-5 §4.4). That works well when the station is on the same bands all day.
+
+Our HF scan plan is band-set by UTC, so one global window either over-promises or under-lists:
+
+- 00:00–13:00 UTC — 80 m and 40 m
+- 13:00–23:59 UTC — 40 m, 30 m, and 20 m
+
+Partner windows already carry a channel (RP-7 §5). If it ever fits the design, optional Listening times scoped per channel (or per band group) would let a post office publish the same kind of honesty for when each frequency is actually scanned. Until then we keep publishing what the form allows and treat the schedule as station ops detail.
+
+Grateful for the work either way.

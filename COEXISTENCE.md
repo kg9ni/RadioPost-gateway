@@ -132,8 +132,9 @@ Upstream soft note: [advocacy/feature-request-gateway-early-hold.md](advocacy/fe
    owner / lease story.
 6. **Client Listen for P2P + Gateway answering together** — Upstream allows distinct
    callsigns on one Aether; field policy here is watch first sessions only.
-7. **Mercury/Data2G as Gateway More modems** — Still take-turns; second-door advocacy is
-   the long-term hope (`station-kg9ni/ADVOCACY-SECOND-PORT.md`).
+7. **Other VARA-family Gateway modems** — Borrow-on-business (session-length take-turns);
+   Aether remains the lease switch. See [GATEWAY-BORROW-MODEMS.md](GATEWAY-BORROW-MODEMS.md).
+   Second-door advocacy stays optional (`station-kg9ni/ADVOCACY-SECOND-PORT.md`).
 8. **`start-gateway-coexist.sh`** — Exists for **interim** answering-window hold; not the
    target always-on dual-waiter path.
 

@@ -63,8 +63,33 @@ On GitHub under **kg9ni** only (not Facundo’s upstream):
 - https://github.com/kg9ni/RadioPost-gateway  
 - https://github.com/kg9ni/linbpq-coexist  
 
+## Clerk faces (everyday nirvana)
+
+When second-door clerks are up ([linbpq-coexist/NIRVANA.md](/home/kg9ni/linbpq-coexist/NIRVANA.md)):
+
+- linbpq answers **KG9NI-1** on clerk BPQ faces (and Aether `:8900`).
+- Gateway answers **KG9NI-2** on Aether `:8915` **plus** More modems → clerk RP faces
+  (see [GATEWAY-MORE-MODEMS-CLERKS.md](GATEWAY-MORE-MODEMS-CLERKS.md)).
+- Optional: Desktop **RadioPost P2P All Clerk Faces** — one client window per modem as
+  **KG9NI** Listen for P2P (companion off on clerk faces).
+- **Only one TX at a time** (clerk owner + INTERLOCK). Many Listen doors are fine.
+
+Port 7 Data2G 0.6.1 stays linbpq-only (no RadioPost).
+
+## Other modem languages (borrow when clerks are down)
+
+If a modem is **not** behind a clerk, idle default stays Aether dual-waiter. Borrow that
+TNC for the contact only; **Aether** parks the dial / INTERLOCK.
+
+| Desktop | Modem for the contact | After |
+| --- | --- | --- |
+| **RadioPost Borrow Modem (Aether lease)** | see banner / [GATEWAY-BORROW-MODEMS.md](GATEWAY-BORROW-MODEMS.md) | Modem → `127.0.0.1:8615` |
+| **RadioPost Mercury Borrow** | `mercury://127.0.0.1:8300` | same |
+| **RadioPost Data2G Borrow** | `data2g://127.0.0.1:9200` | same |
+
 ## Hard rules
 
 - Do not restart linbpq from these scripts.
 - Do not leave Gateway answering unwatched until you are comfortable with a soak.
-- Mercury/Data2G remain take-turns until those modems have a second door.
+- With clerks up, do **not** point Gateway/client at the **real** modem ports (`8300`,
+  `9200`, …) — use clerk RP faces instead.
