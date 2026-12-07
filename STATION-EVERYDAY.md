@@ -22,6 +22,9 @@ Do **not** run `watch_gateway_hold.py` for everyday use — that was the interim
 
 Cheat sheet on the Desktop: **`KG9NI Dual-Waiter Reboot Order.txt`**
 
+**One modem closed / restarted** (not a full reboot): Desktop **`Modems/KG9NI-MODEM-RESTART-CHEATSHEET.txt`**
+(same text in this repo as [MODEM-RESTART-CHEATSHEET.txt](MODEM-RESTART-CHEATSHEET.txt)).
+
 | Order | Desktop launcher |
 | --- | --- |
 | 1 | **flrig** |
@@ -71,7 +74,7 @@ When second-door clerks are up ([linbpq-coexist/NIRVANA.md](/home/kg9ni/linbpq-c
 - Gateway answers **KG9NI-2** on Aether `:8915` **plus** More modems → clerk RP faces
   (see [GATEWAY-MORE-MODEMS-CLERKS.md](GATEWAY-MORE-MODEMS-CLERKS.md)).
 - Optional: Desktop **RadioPost P2P All Clerk Faces** — one client window per modem as
-  **KG9NI** Listen for P2P (companion off on clerk faces).
+  **KG9NI-3** Listen for P2P (companion off on clerk faces). Bare **KG9NI** stays with linbpq.
 - **Only one TX at a time** (clerk owner + INTERLOCK). Many Listen doors are fine.
 
 Port 7 Data2G 0.6.1 stays linbpq-only (no RadioPost).
