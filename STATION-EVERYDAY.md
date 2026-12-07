@@ -25,6 +25,9 @@ Cheat sheet on the Desktop: **`KG9NI Dual-Waiter Reboot Order.txt`**
 **One modem closed / restarted** (not a full reboot): Desktop **`Modems/KG9NI-MODEM-RESTART-CHEATSHEET.txt`**
 (same text in this repo as [MODEM-RESTART-CHEATSHEET.txt](MODEM-RESTART-CHEATSHEET.txt)).
 
+**Clerk RPMI vs real modem / old adapters:** Desktop **`Modems/KG9NI-CLERK-RPMI-PORTS.txt`**
+([CLERK-RPMI-PORTS.txt](CLERK-RPMI-PORTS.txt) here).
+
 | Order | Desktop launcher |
 | --- | --- |
 | 1 | **flrig** |
