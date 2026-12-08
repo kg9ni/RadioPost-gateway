@@ -75,11 +75,38 @@ if [[ ! -x "$APP" ]]; then
   exit 1
 fi
 
-if ss -ltn 2>/dev/null | grep -q ':8621 '; then
+# Exact port 8621 only — never match clerk RPMI :18621 (substring trap).
+gateway_up() {
+  ss -H -ltn 'sport = :8621' 2>/dev/null | grep -q .
+}
+
+if gateway_up; then
   echo "   Gateway already listening on 8621 — not starting a second copy."
 else
-  "$APP" >/tmp/radiopost-gateway-everyday.log 2>&1 &
-  echo "   started Gateway AppImage"
+  : >/tmp/radiopost-gateway-everyday.log
+  # Detach from this helper terminal so Enter / X does not kill Gateway (SIGHUP).
+  # setsid = new session; nohup ignores hangup from the helper.
+  setsid nohup "$APP" >>/tmp/radiopost-gateway-everyday.log 2>&1 </dev/null &
+  disown $! 2>/dev/null || true
+  echo "   started Gateway AppImage (detached)"
+  # Confirm the window/process actually came up (AppImage can exit quietly).
+  up=0
+  for _ in 1 2 3 4 5 6 7 8 9 10; do
+    if gateway_up || pgrep -f 'radiopost-gateway-app' >/dev/null; then
+      up=1
+      break
+    fi
+    sleep 0.3
+  done
+  if [[ "$up" -eq 1 ]]; then
+    echo "   OK — Gateway is up (panel http://127.0.0.1:8621/)"
+  else
+    echo "   ERROR: Gateway did not stay running. Last log lines:" >&2
+    tail -n 30 /tmp/radiopost-gateway-everyday.log 2>/dev/null | sed 's/^/     /' >&2 || true
+    echo "   Press Enter to close…"
+    read -r _
+    exit 1
+  fi
 fi
 
 echo

@@ -1,0 +1,35 @@
+RadioPost at KG9NI — Gateway always on + client when you want
+==============================================================
+Short station note (2026-12-08). Does not restart linbpq.
+
+What we want
+------------
+• RadioPost Gateway and linbpq stay up and listening for inbound traffic,
+  and stay ready for outbound, on the shared radio (second-door clerks).
+• You can still open the RadioPost *client* when you want to send mail
+  through RadioPost via another gateway (or a station call).
+
+Everyday pattern
+----------------
+1. Gateway Everyday + second-door clerks + linbpq: leave them running.
+2. Client (Lease Start / panel :8620): use when *you* want to place a call.
+3. **Listen for P2P** on the client: only when Gateway is *off*.
+   When Gateway is on, it already answers; leave client Listen off.
+
+Data2G client Modem (second door)
+---------------------------------
+  data2g://127.0.0.1:29200
+
+  That talks to the Data2G clerk face (same modem linbpq uses on :19200).
+  Gateway’s RPMI face stays on :18621 → :29200 for inbound.
+
+If the client page sticks on “calling” / Stop
+--------------------------------------------
+1. Press **Stop** again (second press clears the page if it is stuck).
+2. Or Desktop → **RadioPost Client Recover** (panel only; not linbpq).
+3. Wait a few seconds before the next call.
+
+WHO OWNS THE AIR
+----------------
+Desktop → **Modem Status** (or Modems → MODEM-STATUS): one glance at which
+clerk owns the air; click a clerk row for the last useful log lines.

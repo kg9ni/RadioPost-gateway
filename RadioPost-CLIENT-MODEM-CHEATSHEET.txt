@@ -1,0 +1,198 @@
+RadioPost CLIENT — modem cheatsheet (KG9NI)
+==========================================
+One sheet: how to start each path, what to type in Modem, how to place a call.
+Does NOT restart linbpq. Prefer Desktop launchers when they exist.
+
+Golden rules
+------------
+1. Everyday Modem for the lease client is:  127.0.0.1:8615
+   (That is the lease adapter → Aether control on 8915.)
+2. Never use port 8515 for Aether — that is ARDOP. Aether control is 8915.
+3. Only one modem should speak on the shared radio at a time.
+4. After a Mercury / Data2G / VARA borrow: put Modem back to 127.0.0.1:8615.
+5. If linbpq has an HF connection (e.g. port 3 busy), lease hold is refused —
+   wait until that contact ends before calling.
+6. After you Cancel a call: wait until the radio goes quiet before another
+   call or band change (Aether may still send IDs for dials you already keyed).
+
+Prevent a stuck page / no-tune (all modems)
+------------------------------------------
+Why it happens
+  • The client page answers ONE request at a time. If it waits on Data2G /
+    Mercury / a bad Modem address, the whole page freezes (Channel won’t
+    tune, Modem won’t stick, log looks “stuck”).
+  • Ports 8620 and 8621 are RadioPost WEB pages, not modems. Typing them in
+    Modem breaks everything.
+  • Data2G and Mercury do NOT move FLRig by themselves. Auto-tune needs the
+    Aether lease companion (Borrow launchers). Second-door launchers turn
+    companion OFF on purpose (linbpq keeps scanning) — then FLRig is by hand
+    and the log may say “set the radio … by hand”.
+
+Listen for P2P (with Gateway Everyday on)
+  Leave **Listen for P2P** OFF while Gateway is answering.
+  Gateway already listens for inbound; client Listen is for when Gateway is off.
+  See also: Desktop/Modems/RadioPost-GATEWAY-AND-CLIENT-NOTE.txt
+
+Do this every time you change modem
+  1. Stop Listen for P2P if it is on; wait until activity is idle (not Calling).
+  2. Change Modem only to a string from this sheet (or use a Desktop launcher).
+  3. NEVER put in Modem:  8620  or  8621  (or any RadioPost panel URL).
+  4. Prefer ONE browser tab to http://127.0.0.1:8620/ (extra tabs pile up
+     CLOSE-WAIT sockets and make freezes worse).
+  5. Want Channel to move the dial?
+       Everyday Aether:     Modem 127.0.0.1:8615
+       Mercury/Data2G/VARA: use **Borrow** Desktop icons (companion ON)
+     Second Door icons = listen beside linbpq; they will NOT auto-tune.
+  6. When finished with a borrow/second-door trial: Modem back to 8615.
+
+If the page sticks on “calling” / Stop
+  1. Press **Stop** again (second press clears the page).
+  2. Or Desktop → **RadioPost Client Recover**
+     (restarts only the client panel; Modem → 8615; does NOT touch linbpq)
+  3. Wait a few seconds before the next call.
+
+
+A) Everyday — Aether beside linbpq (recommended)
+------------------------------------------------
+What this is: RadioPost on Aether; linbpq keeps scanning when you are idle;
+RadioPost parks the dial only while you call.
+
+Start
+  1. Desktop → Aether HF Lease Start
+     (or confirm lease Aether is already up from Gateway Everyday)
+  2. Desktop → RadioPost Lease Start
+     (opens lease Aether check + adapter :8615 + client panel)
+  3. Optional but wise while calling: Desktop → INTERLOCK Watcher Start
+     (stops other BPQ HF ports from keying mid-call)
+
+In the RadioPost window
+  4. Setup → Modem → type exactly:
+       127.0.0.1:8615
+     Save / apply if asked.
+  5. Callsign for the client stays KG9NI (Gateway answering is KG9NI-2).
+
+How to connect (gateway mail)
+  6. Open Call (or the Gateways list).
+  7. Refresh gateways if needed (Internet).
+  8. Pick a gateway + channel (band / dial that is legal and clear).
+  9. Click Call. Watch SignaLink / FLRig: dial should hold still during the try.
+ 10. When done (or Cancel): wait for quiet, then you can call again.
+
+How to connect (P2P station-to-station)
+  6. Enter the other station’s callsign (not a listed gateway’s SSID).
+  7. Set Dial / bandwidth if the panel asks.
+  8. Call — or latch Listen for P2P if you want to answer.
+
+
+B) Mercury — two different paths (easy to mix up)
+-------------------------------------------------
+Mercury allows **one** program on its real control port **8300**.
+
+If Desktop shows **VARA second-door (mercury)** running, the clerk already
+owns :8300. Then:
+  • Modem mercury://127.0.0.1:8300  → FAILS (“Mercury closed its control port”)
+  • Use the clerk’s RadioPost face instead:  mercury://127.0.0.1:28300
+
+B1) Second door (clerk UP — usual everyday)
+  Modem →  mercury://127.0.0.1:28300
+  Companion often OFF so linbpq keeps scanning (Second Door launcher).
+  Auto-tune may need FLRig by hand.
+
+B2) True Borrow (exclusive :8300 — clerk must be OFF)
+  1. Stop **VARA second-door (mercury)** window(s) first (clerk releases :8300).
+  2. linbpq PORT 4 must be idle (no Mercury contact).
+  3. Desktop → RadioPost Mercury Borrow
+  4. Modem →  mercury://127.0.0.1:8300
+  5. Call; companion parks dial via Aether.
+  6. When finished: Modem → 127.0.0.1:8615
+  7. Start the Mercury second-door clerk again if you want dual-wait back.
+
+Gateway “More modems” face for Mercury clerk is often 127.0.0.1:18620
+(adapter → 28300) — that is Gateway, not the client Modem box.
+
+
+C) Borrow Data2G beta1 for one contact
+--------------------------------------
+Uses Data2G 1.0 beta1 on port 9200 (NOT the old 0.6.1 on 8600 — RadioPost
+cannot use 0.6.1). Takes the TNC from linbpq PORT 9 while you use it.
+
+Start
+  1. Lease Aether up.
+  2. Desktop → RadioPost Data2G Borrow
+     (or Borrow Modem launcher)
+  3. INTERLOCK Watcher Start (recommended).
+
+In RadioPost
+  4. Setup → Modem →
+       data2g://127.0.0.1:9200
+
+Connect
+  5. Call as in A.
+  6. When finished: Modem back to 127.0.0.1:8615.
+
+
+D) Borrow OpenNMS / VARA HF for one contact
+-------------------------------------------
+linbpq PORT 3 command port 9300. Same take-turns rule: only when that port is idle.
+
+Start
+  1. Lease Aether up.
+  2. Desktop → RadioPost Borrow Modem (Aether lease)
+     (or Second Door OpenNMS launchers if you use those clerks — different path)
+
+In RadioPost
+  3. Setup → Modem →
+       vara-hf://127.0.0.1:9300
+
+Connect
+  4. Call as in A.
+  5. When finished: Modem back to 127.0.0.1:8615.
+
+Note: if PORT 3 already has a connection, radio.hold will say “connection wins”
+and you cannot park the dial — wait it out.
+
+
+E) Optional older path — tools adapters (usually skip)
+------------------------------------------------------
+Only if you prefer a separate adapter program instead of mercury:// / data2g://
+
+  Mercury adapter :8610 → Modem  127.0.0.1:8610
+  Data2G adapter  :8612 → Modem  127.0.0.1:8612
+
+Scripts: station-kg9ni/bin/start-rp-mercury.sh and start-rp-data2g-beta1.sh
+Companion does NOT auto-open for bare host:port unless RADIOPOST_LEASE_BARE=1.
+Prefer the mercury:// and data2g:// strings in B and C.
+
+
+Quick Modem reference
+---------------------
+  Everyday Aether (lease client)     127.0.0.1:8615
+  Aether control direct (Gateway)    ws://127.0.0.1:8915/v1
+  Mercury borrow                     mercury://127.0.0.1:8300
+  Data2G beta1 borrow                data2g://127.0.0.1:9200
+  OpenNMS/VARA borrow                vara-hf://127.0.0.1:9300
+  Do NOT use                         8515 (ARDOP) · Data2G 8600 (0.6.1)
+
+
+If something looks wrong
+------------------------
+- Dial keeps jumping mid-call → lease Aether / INTERLOCK not running, or hold refused.
+- “Cannot hold … connection wins” → linbpq already has an HF contact; wait.
+- No TX LED → check SignaLink VOX / audio to the SignaLink (not FLRig PTT).
+- Wrong Aether → use Lease Start / Lease Aether, not “Modem Only” stock alone.
+- Stuck TX after Cancel → SignaLink power/VOX off if needed; wait for quiet next time.
+
+
+Related Desktop icons
+---------------------
+  Aether HF Lease Start
+  RadioPost Lease Start
+  RadioPost Lease UPD8          (rebuild lease client after updates)
+  INTERLOCK Watcher Start
+  RadioPost Borrow Modem (Aether lease)
+  RadioPost Mercury Borrow
+  RadioPost Data2G Borrow
+  RadioPost Gateway Everyday    (Gateway answering KG9NI-2 — separate from client mail)
+
+More detail: RadioPost/station-kg9ni/MODEM-PROFILES.md
+             RadioPost-gateway/GATEWAY-BORROW-MODEMS.md
